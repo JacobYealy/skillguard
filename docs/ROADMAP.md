@@ -14,13 +14,13 @@ but its recommendation never grants tools or changes policy. The offline SARIF a
 synthetic fixtures. Trusted isolated scanner execution and native-report
 compatibility verification remain future work.
 
-## Stage 3 — curated discovery and fit scoring
+## Stage 3 — curated discovery and fit scoring (offline catalog implemented)
 Start with a small operator-approved catalog. Keep relevance, provenance and
 security evidence separate. Review a particular immutable candidate version,
 not a moving branch or a popularity score. Future online discovery must not
 automatically activate or execute retrieved content.
 
-## Stage 4 — policy and human approval
+## Stage 4 — policy and human approval (local review brief implemented)
 An independent policy gate decides whether the artifact can be considered for
 approval. A human sees capabilities, origin, exact version, findings, scan
 limitations and the proposed destination. Authorize only the immutable review
