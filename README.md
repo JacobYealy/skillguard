@@ -62,6 +62,13 @@ assessment-bound review brief. Discovery is metadata-only; no skill is
 downloaded or installed. Human decision records bind the destination role
 and scanner assessment, but do not grant installation authority.
 
+**Governed assignment simulation:** run `python -m skillguard.assignment_demo`
+for a disposable, synthetic review and assignment walkthrough. A trusted
+reviewer issues a short-lived HMAC-authenticated approval, consumed once in
+an atomic SQLite transaction. Revocation and evidence drift make the mock
+assignment ineligible. [Read the trust boundary](docs/GOVERNED_ASSIGNMENT.md).
+No skill installation or native scanner execution occurs.
+
 The reusable [SkillGuard skill interface](skills/skillguard/SKILL.md) is
 intended for a trusted host running this CLI, not as a replacement for host
 permissions.

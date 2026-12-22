@@ -28,8 +28,10 @@ subject. Default to review for each new version; permit automatic reuse only
 under explicit policy for unchanged, previously approved artifacts. Block
 incomplete required analysis and require review for material scope changes.
 
-## Stage 5 — controlled assignment
+## Stage 5 — controlled assignment (local registry simulation implemented)
 Implement an authenticated approval store and separate installer with verified
 artifact identity, constrained destination, least privilege, atomic activation,
-rollback and audit events. Reevaluate updates before activation. This stage is
-not implemented; the intake CLI never writes to an agent's skill directory.
+rollback and audit events. Reevaluate updates before activation. A host-managed, HMAC-authenticated, single-use approval and SQLite mock
+registry are implemented. Real authenticated remote reviewers, independent
+scanner execution, immutable staging and installation are not implemented;
+the CLI never writes to an agent's skill directory.
