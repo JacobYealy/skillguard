@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from skillguard.intake import inspect, record_review, review_matches
+from skillguard.evidence import assess
 
 
 def main(argv=None) -> int:
@@ -12,6 +13,9 @@ def main(argv=None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     scan = commands.add_parser("inspect", help="Inventory a staged skill directory")
     scan.add_argument("path", type=Path)
+    evidence = commands.add_parser("assess", help="Evaluate two operator-staged scanner reports")
+    evidence.add_argument("path", type=Path)
+    evidence.add_argument("evidence_dir", type=Path)
     review = commands.add_parser("record-review", help="Record a human review, not an install")
     review.add_argument("path", type=Path)
     review.add_argument("--report-sha256", required=True)
@@ -23,6 +27,10 @@ def main(argv=None) -> int:
     try:
         if args.command == "inspect":
             report = inspect(args.path)
+            print(json.dumps(report, indent=2))
+            return 2 if report["disposition"] == "BLOCKED" else 0
+        if args.command == "assess":
+            report = assess(args.path, args.evidence_dir)
             print(json.dumps(report, indent=2))
             return 2 if report["disposition"] == "BLOCKED" else 0
         if args.command == "record-review":

@@ -50,6 +50,12 @@ Read-only bounded intake --> file hashes + coverage + policy disposition
 
 See the [roadmap](docs/ROADMAP.md) for curated online discovery, independent
 scanner integrations, governed installation and update verification.
+**Independent scanner evidence:** use the [SARIF evidence contract](docs/SCANNER_EVIDENCE.md)
+to import versioned Cisco and NVIDIA results for the exact skill inventory.
+The policy blocks missing, incomplete, mismatched, or high-severity evidence.
+Scanner binaries and online discovery are not launched by SkillGuard.
+The security CI workflow tests both the source and a digest-verified delivery artifact.
+
 The reusable [SkillGuard skill interface](skills/skillguard/SKILL.md) is
 intended for a trusted host running this CLI, not as a replacement for host
 permissions.
@@ -62,9 +68,8 @@ permissions.
   mutable remote content and a compromised local operator/host are outside
   this first lab's assurance. An inventory digest alone does not establish
   a trustworthy publisher or absence of malware.
-- Only UTF-8 Markdown and text are supported for review. Script, dependency
-  and binary scanners, LLM-based semantic analysis, authenticated approvals,
-  and a production installer are deliberately not yet implemented.
+- Only UTF-8 Markdown and text are supported for review. External scanner execution, LLM-based semantic analysis, authenticated
+  approvals, and a production installer are deliberately not yet implemented.
 - The operator must never interpret no findings as proof of safety or as
   permission to run the candidate. The reusable skill cannot approve on the
   operator's behalf.

@@ -5,13 +5,14 @@
 - Bounded inventory, file hashes, policy-based blocking and JSON overview.
 - A local review receipt binds exact artifact and report hashes; no installation.
 
-## Stage 2 — independent scanning and evidence
+## Stage 2 — independent scanning and evidence (offline import implemented)
 Integrate trusted, pinned scanner adapters, such as Cisco Skill Scanner and
 NVIDIA SkillSpector, in a separate constrained inspection process. Normalize
 findings, coverage and scanner versions. A missing or failed required scan is
 not a clean result. A semantic reviewer may summarize untrusted content as data,
-but its recommendation never grants tools or changes policy. Validate on
-benign, synthetic fixtures first.
+but its recommendation never grants tools or changes policy. The offline SARIF adapters and evidence policy are tested on benign,
+synthetic fixtures. Trusted isolated scanner execution and native-report
+compatibility verification remain future work.
 
 ## Stage 3 — curated discovery and fit scoring
 Start with a small operator-approved catalog. Keep relevance, provenance and
