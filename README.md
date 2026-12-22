@@ -56,6 +56,12 @@ The policy blocks missing, incomplete, mismatched, or high-severity evidence.
 Scanner binaries and online discovery are not launched by SkillGuard.
 The security CI workflow tests both the source and a digest-verified delivery artifact.
 
+**Curated discovery and human review:** the [catalog walkthrough](docs/CURATED_DISCOVERY.md)
+shows a marketing skill recommendation, exact staged-artifact scan plan, and
+assessment-bound review brief. Discovery is metadata-only; no skill is
+downloaded or installed. Human decision records bind the destination role
+and scanner assessment, but do not grant installation authority.
+
 The reusable [SkillGuard skill interface](skills/skillguard/SKILL.md) is
 intended for a trusted host running this CLI, not as a replacement for host
 permissions.

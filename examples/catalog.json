@@ -1,0 +1,42 @@
+{
+  "schema": "skillguard-catalog-v1",
+  "candidates": [
+    {
+      "id": "marketing-planner",
+      "title": "Marketing Planner",
+      "description": "Draft a weekly marketing plan for a selected audience.",
+      "tags": [
+        "marketing",
+        "content",
+        "planning"
+      ],
+      "declared_capabilities": [
+        "read"
+      ],
+      "source": {
+        "kind": "local-fixture",
+        "label": "marketing-planner",
+        "revision": "fixture-v1"
+      },
+      "artifact_sha256": "5656a836b319c59c1e329dce3a72f358cf1adab89bfc70c3280817363d58da91"
+    },
+    {
+      "id": "research-brief",
+      "title": "Research Brief",
+      "description": "Summarize supplied research notes.",
+      "tags": [
+        "research",
+        "summary"
+      ],
+      "declared_capabilities": [
+        "read"
+      ],
+      "source": {
+        "kind": "local-fixture",
+        "label": "research-brief",
+        "revision": "fixture-v1"
+      },
+      "artifact_sha256": "d1c7d5f3b96c88dde97d7eb0b4b47c0d0ba2e500193a9d7c9ba6c0d2731ba59f"
+    }
+  ]
+}
